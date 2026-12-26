@@ -1,0 +1,30 @@
+# Build output
+build/
+
+# Slides and examples of the course: the teacher's, downloaded by `make materiale`, never published
+materiale/
+
+# Documentation site (docs/)
+node_modules/
+docs/dist/
+
+# Python (scripts/)
+__pycache__/
+*.py[cod]
+
+# Editors / IDE
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+._*
+Thumbs.db
+
+# Local secrets / environment
+.env
+.env.*

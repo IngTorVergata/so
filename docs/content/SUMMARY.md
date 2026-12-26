@@ -1,0 +1,42 @@
+# Navigation
+
+- [Introduzione](index.md)
+- [Da dove partire](getting-started/index.md)
+- Il corso
+    - [Come sono fatte le sezioni](corso/index.md)
+    - [Prima di cominciare](corso/prima-di-cominciare.md)
+    - [Le dimostrazioni passo per passo](corso/dimostrazioni.md)
+    - 1 · Introduzione
+        - [1.1 · Dal batch al time-sharing](corso/1-1.md)
+        - [1.2 · Kernel e system call](corso/1-2.md)
+        - [1.3 · Ambiente di esecuzione e sicurezza](corso/1-3.md)
+    - 2 · Processi e thread
+        - [2.1 · Processi: stati e rappresentazione](corso/2-1.md)
+        - [2.2 · Processi in UNIX e Windows](corso/2-2.md)
+        - [2.3 · Thread](corso/2-3.md)
+    - 3 · Scheduling della CPU
+        - [3.1 · Algoritmi di scheduling](corso/3-1.md)
+        - [3.2 · Scheduling in UNIX e Windows](corso/3-2.md)
+    - 4 · File system
+        - [4.1 · File, accesso e allocazione](corso/4-1.md)
+        - [4.2 · I file in UNIX e Windows](corso/4-2.md)
+        - [4.3 · Cache e schedulazione dell'I/O](corso/4-3.md)
+        - [4.4 · Utenze, permessi e autenticazione](corso/4-4.md)
+    - 5 · Comunicazione
+        - [5.1 · Pipe, FIFO e messaggi](corso/5-1.md)
+    - 6 · Memoria
+        - [6.1 · Dagli indirizzi alla memoria fisica](corso/6-1.md)
+        - [6.2 · Memoria virtuale](corso/6-2.md)
+        - [6.3 · La memoria in UNIX e Windows](corso/6-3.md)
+    - 7 · Sincronizzazione
+        - [7.1 · Mutua esclusione e semafori](corso/7-1.md)
+        - [7.2 · Sincronizzazione in UNIX e Windows](corso/7-2.md)
+    - 8 · Eventi
+        - [8.1 · Eventi e segnali](corso/8-1.md)
+    - 9 · Servizi di rete
+        - [9.1 · Socket](corso/9-1.md)
+- Riferimenti
+    - [so-calc: la calcolatrice](reference/so-calc.md)
+    - [Architettura del codice](reference/architecture.md)
+    - [Glossario delle sigle](reference/sigle.md)
+    - [Bibliografia e fonti](reference/references.md)

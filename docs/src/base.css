@@ -1,0 +1,145 @@
+/* Shared by the landing page and the documentation: fonts, C palette, reset. */
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
+
+/* C palette, from the language logo: indigo #283593 and #3949AB, steel blue #A8B9CC, cool neutrals. */
+:root {
+  --bg: #ffffff;
+  --bg-2: #f5f7fa;
+  --bg-3: #e9edf3;
+  --ink: #161b26;
+  --text: #333b4a;
+  --muted: #5f6b7d; /* 5.1:1 on white, 4.7:1 on --bg-2 */
+  --line: #dfe5ed;
+  --line-2: #c3cedb;
+  --accent: #3949ab;
+  --accent-hover: #303f9f;
+  --accent-dark: #283593;
+  --accent-soft: #e8ebf7;
+  --steel: #a8b9cc;
+  --amber: #c27c0e;
+  --amber-soft: #fdf5e4;
+  --code-bg: #1b2030;
+  --code-line: rgba(255, 255, 255, 0.08);
+  --pad: clamp(16px, 5vw, 72px);
+  --radius: 18px;
+  --shadow: 0 1px 2px rgba(22, 27, 38, 0.04), 0 12px 32px -12px rgba(22, 27, 38, 0.12);
+  --sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 72px;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 17px/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+}
+
+code,
+pre {
+  font-family: var(--mono);
+  /* No ligatures: == and <= must read as two characters, as they are typed. */
+  font-variant-ligatures: none;
+  font-feature-settings: 'liga' 0, 'calt' 0;
+}
+
+:not(pre) > code {
+  font-size: 0.88em;
+  padding: 0.12em 0.4em;
+  border-radius: 6px;
+  background: var(--bg-3);
+  color: var(--ink);
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.skip {
+  position: fixed;
+  left: 16px;
+  top: -60px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 10px;
+  font-weight: 600;
+}
+.skip:focus {
+  top: 16px;
+}
+
+.wrap {
+  width: min(1240px, 100%);
+  margin: 0 auto;
+  padding: 0 max(var(--pad), env(safe-area-inset-right)) 0 max(var(--pad), env(safe-area-inset-left));
+}
+
+/* Code tokens (src/highlight.ts) */
+.tok-c {
+  color: #8593a8;
+  font-style: italic;
+}
+.tok-s {
+  color: #e6b089;
+}
+.tok-k {
+  color: #7aa2f7;
+}
+.tok-t {
+  color: #7fd1e8;
+}
+.tok-f {
+  color: #e8dca8;
+}
+.tok-n {
+  color: #c3b1f5;
+}
+.tok-m {
+  color: #c792ea;
+}

@@ -1,0 +1,31 @@
+# CI on both systems of the course: the UNIX labs run on Linux, the Windows labs on Windows.
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install clang-format
+        run: pipx install clang-format==23.1.8
+      - name: Check formatting
+        run: make format-check
+      - name: Test the models and the calculator
+        run: make test
+      - name: Run the UNIX labs
+        run: make labs
+      - name: Check structure
+        run: make structure
+      - name: Check the outputs shown in the demos
+        run: make demos
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test the models and run the Windows labs
+        shell: bash
+        timeout-minutes: 10
+        run: sh scripts/windows.sh

@@ -1,0 +1,52 @@
+# CD: builds the site (docs/) and publishes it on GitHub Pages; pull requests only check that it builds.
+name: GitHub Pages
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: docs/package-lock.json
+      - name: Install
+        run: npm ci
+        working-directory: docs
+      - name: Compare the interactive models with the C ones
+        run: make models
+      - name: Build (type check + static site in docs/dist)
+        run: npm run build
+        working-directory: docs
+      - name: Check formulas and leftover Markdown
+        run: node check-math.ts
+        working-directory: docs
+      - uses: actions/configure-pages@v5
+        if: github.event_name != 'pull_request'
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
+        with:
+          path: docs/dist
+  deploy:
+    # Pull requests only check that the site builds; pushes to main publish it.
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

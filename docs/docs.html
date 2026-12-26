@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Documentazione — so</title>
+    <meta name="description" content="Sistemi Operativi (Tor Vergata) sezione per sezione in C: teoria con diagrammi, programmi per UNIX e Windows, esercizi svolti." />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./src/docs.css" />
+  </head>
+  <body>
+    <a class="skip" href="#doc">Vai al contenuto</a>
+
+    <header class="doc-bar">
+      <button class="doc-menu" aria-controls="doc-nav" aria-expanded="false" aria-label="Apri l’indice"><span></span><span></span></button>
+      <a class="brand" href="./" aria-label="so, torna alla home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 9 L14 16 L6 23 M17 23 H27" /></svg>
+        <span>so</span>
+      </a>
+      <div class="doc-search" role="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+        <input type="search" placeholder="Cerca" aria-label="Cerca nella documentazione" aria-controls="doc-results" autocomplete="off" spellcheck="false" />
+        <kbd>/</kbd>
+        <ol id="doc-results" class="doc-results" role="listbox" hidden></ol>
+      </div>
+    </header>
+
+    <div class="doc-shell">
+      <nav id="doc-nav" class="doc-nav" aria-label="Indice della documentazione"></nav>
+      <div class="doc-scrim" hidden></div>
+      <main id="doc" class="doc-main" tabindex="-1">
+        <p class="doc-crumbs" aria-label="Percorso"></p>
+        <article class="doc-body"></article>
+        <nav class="doc-pager" aria-label="Pagina precedente e successiva"></nav>
+        <p class="doc-source"></p>
+      </main>
+      <aside class="doc-toc" aria-label="In questa pagina"></aside>
+    </div>
+    <script type="module" src="./src/docs.ts"></script>
+  </body>
+</html>

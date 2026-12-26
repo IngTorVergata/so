@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>so — Sistemi Operativi in C</title>
+    <meta name="description" content="Sistemi Operativi (Tor Vergata) sezione per sezione in C: teoria con diagrammi, programmi per UNIX e Windows, esercizi svolti." />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://ingtorvergata.github.io/so/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="so" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:title" content="so — Sistemi Operativi in C" />
+    <meta property="og:description" content="Il programma del corso di Tor Vergata sezione per sezione: teoria con diagrammi, programmi in C per UNIX e Windows, esercizi svolti." />
+    <meta property="og:url" content="https://ingtorvergata.github.io/so/" />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"so","alternateName":"Sistemi Operativi in C","url":"https://ingtorvergata.github.io/so/","inLanguage":"it","description":"Sistemi Operativi (Università di Roma Tor Vergata) sezione per sezione: teoria con diagrammi ed esercizi svolti, programmi in C per UNIX e Windows.","about":["Sistemi Operativi","programmazione di sistema","UNIX","Windows","C"],"license":"https://opensource.org/licenses/MIT"}</script>
+    <link rel="stylesheet" href="./src/landing.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 9 L14 16 L6 23 M17 23 H27" /></svg><span>so</span></a>
+        <nav class="top"><a href="./docs/">Documentazione</a><a href="./docs/corso/">Il corso</a><a href="https://github.com/IngTorVergata/so">GitHub</a></nav>
+      </header>
+
+      <section class="hero">
+        <h1>Sistemi Operativi,<br /><em>una system call alla volta</em>, in C.</h1>
+        <p>
+          Il programma del corso di Tor Vergata, sezione per sezione: la teoria con i diagrammi, i programmi in C per
+          UNIX e per Windows, gli esercizi svolti. Processi e thread, scheduling, file system, memoria virtuale,
+          sincronizzazione, segnali, pipe e socket.
+        </p>
+        <div class="cta">
+          <a class="btn primary" href="./docs/corso/">Comincia dal corso</a>
+          <a class="btn" href="./docs/getting-started/">Compila ed esegui</a>
+        </div>
+        <pre class="cmd"><span>$</span> make labs                  <span># compila ed esegue tutti i laboratori UNIX</span>
+<span>$</span> build/so-calc pages lru 3 1 2 3 1 4 2 1 5
+1* 2* 3* 1 4* 2* 1 5*
+6 faults out of 8 references (* fault)</pre>
+        <p class="cmd-note">Per ricontrollare gli esercizi c'è <a href="./docs/reference/so-calc/">la calcolatrice <code>so-calc</code></a>.</p>
+      </section>
+
+      <h2>Le nove parti del programma</h2>
+      <p>Ogni voce è una pagina con teoria, codice incluso dal repository ed esercizi svolti. Sotto, la cartella dei laboratori.</p>
+      <section class="parts">
+        <article class="part">
+          <span class="n">Parte 1</span>
+          <h3>Introduzione</h3>
+          <ul>
+            <li><a href="./docs/corso/1-1/">1.1 · Dal batch al time-sharing</a></li>
+            <li><a href="./docs/corso/1-2/">1.2 · Kernel e system call</a></li>
+            <li><a href="./docs/corso/1-3/">1.3 · Ambiente di esecuzione e sicurezza</a></li>
+          </ul>
+          <code>c-basics</code>
+        </article>
+        <article class="part">
+          <span class="n">Parte 2</span>
+          <h3>Processi e thread</h3>
+          <ul>
+            <li><a href="./docs/corso/2-1/">2.1 · Processi: stati e rappresentazione</a></li>
+            <li><a href="./docs/corso/2-2/">2.2 · Processi in UNIX e Windows</a></li>
+            <li><a href="./docs/corso/2-3/">2.3 · Thread</a></li>
+          </ul>
+          <code>processes · threads</code>
+        </article>
+        <article class="part">
+          <span class="n">Parte 3</span>
+          <h3>Scheduling della CPU</h3>
+          <ul>
+            <li><a href="./docs/corso/3-1/">3.1 · Algoritmi di scheduling</a></li>
+            <li><a href="./docs/corso/3-2/">3.2 · Scheduling in UNIX e Windows</a></li>
+          </ul>
+          <code>scheduling</code>
+        </article>
+        <article class="part">
+          <span class="n">Parte 4</span>
+          <h3>File system</h3>
+          <ul>
+            <li><a href="./docs/corso/4-1/">4.1 · File, accesso e allocazione</a></li>
+            <li><a href="./docs/corso/4-2/">4.2 · I file in UNIX e Windows</a></li>
+            <li><a href="./docs/corso/4-3/">4.3 · Cache e schedulazione dell'I/O</a></li>
+            <li><a href="./docs/corso/4-4/">4.4 · Utenze, permessi e autenticazione</a></li>
+          </ul>
+          <code>files</code>
+        </article>
+        <article class="part">
+          <span class="n">Parte 5</span>
+          <h3>Comunicazione</h3>
+          <ul>
+            <li><a href="./docs/corso/5-1/">5.1 · Pipe, FIFO e messaggi</a></li>
+          </ul>
+          <code>pipes-messages</code>
+        </article>
+        <article class="part">
+          <span class="n">Parte 6</span>
+          <h3>Memoria</h3>
+          <ul>
+            <li><a href="./docs/corso/6-1/">6.1 · Dagli indirizzi alla memoria fisica</a></li>
+            <li><a href="./docs/corso/6-2/">6.2 · Memoria virtuale</a></li>
+            <li><a href="./docs/corso/6-3/">6.3 · La memoria in UNIX e Windows</a></li>
+          </ul>
+          <code>memory</code>
+        </article>
+        <article class="part">
+          <span class="n">Parte 7</span>
+          <h3>Sincronizzazione</h3>
+          <ul>
+            <li><a href="./docs/corso/7-1/">7.1 · Mutua esclusione e semafori</a></li>
+            <li><a href="./docs/corso/7-2/">7.2 · Sincronizzazione in UNIX e Windows</a></li>
+          </ul>
+          <code>synchronization</code>
+        </article>
+        <article class="part">
+          <span class="n">Parte 8</span>
+          <h3>Eventi</h3>
+          <ul>
+            <li><a href="./docs/corso/8-1/">8.1 · Eventi e segnali</a></li>
+          </ul>
+          <code>events</code>
+        </article>
+        <article class="part">
+          <span class="n">Parte 9</span>
+          <h3>Servizi di rete</h3>
+          <ul>
+            <li><a href="./docs/corso/9-1/">9.1 · Socket</a></li>
+          </ul>
+          <code>sockets</code>
+        </article>
+      </section>
+
+      <footer>
+        Progetto di studio indipendente, non affiliato all'università né al docente. Le note sono originali; il
+        programma ufficiale è su <a href="https://francescoquaglia.github.io/TEACHING/SISTEMI-OPERATIVI/CURRENT/index.html">francescoquaglia.github.io</a>.
+        Codice con licenza MIT OR Apache-2.0.
+      </footer>
+    </div>
+  </body>
+</html>
