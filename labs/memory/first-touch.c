@@ -40,6 +40,7 @@ int main(void) {
     long first = write_all(p, page, "20000 pages, first time:");
     long again = write_all(p, page, "20000 pages, again:     ");
     // --8<-- [end:touch]
-    expect(same <= 2 && first > again, "only the first touch faults");
+    // The first round also counts a few faults of the program itself, for its code and stack.
+    expect(same < 10 && first > same && first > again, "only the first touch faults");
     munmap(p, PAGES * page);
 }
