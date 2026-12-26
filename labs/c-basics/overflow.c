@@ -17,7 +17,9 @@ static void unsafe_copy(char *to, const char *from) {
 }
 
 int main(void) {
-    const char *input = "aaaaaaaaX"; // 9 characters and the final 0: two bytes too many
+    // 9 characters and the final 0: two bytes too many. volatile: the compiler must not know the
+    // text in advance, as with a real input, or GCC refuses the cut below.
+    const char *volatile input = "aaaaaaaaX";
 
     union {
         session_t s;
