@@ -57,7 +57,7 @@ ifeq ($(shell uname -s),Linux)
 RUN += $(LINUX:%.c=$(B)/%)
 endif
 labs: $(RUN)
-	@for l in $(RUN); do echo "== $${l#$(B)/labs/}"; $$l || exit 1; done
+	@bad=; for l in $(RUN); do echo "== $${l#$(B)/labs/}"; $$l || bad="$$bad $$l"; done; [ -z "$$bad" ] || { echo "failed:$$bad"; exit 1; }
 
 # Cross-compiles the Windows labs from another system; on Windows, scripts/windows.sh also runs them (Debian and Ubuntu: apt install gcc-mingw-w64-x86-64).
 windows: $(WINDOWS:%.c=$(B)/%.exe)

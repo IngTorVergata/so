@@ -29,9 +29,11 @@ int main(void) {
     expect(u.s.admin == 'X', "field overwritten");
 
     memset(&u, 0, sizeof u);
-    snprintf(u.s.name, sizeof u.s.name, "%s", input); // never more than 8 bytes, final 0 included
+    // Never more than 8 bytes, final 0 included; it returns the length of the whole text.
+    int needed = snprintf(u.s.name, sizeof u.s.name, "%s", input);
     printf("snprintf:    admin = %d, name = \"%s\"\n", u.s.admin, u.s.name);
     expect(u.s.admin == 0, "field intact");
+    expect(needed == 9, "the cut can be noticed");
 }
 
 // --8<-- [end:overflow]

@@ -21,12 +21,14 @@ static int touch(char *address) { // which signal kills who writes there?
 
 int main(void) {
     char *old = sbrk(0); // 0: just tell me where it is
-    printf("the break is %s the end of the bss\n", old >= &end ? "after" : "before");
     if (sbrk(8192) == (void *)-1) {
         die("sbrk");
     }
-    printf("moved by %td bytes\n", (char *)sbrk(0) - old);
+    long moved = (char *)sbrk(0) - old; // before any printf: its buffer comes from the heap too
+    printf("the break is %s the end of the bss\n", old >= &end ? "after" : "before");
+    printf("moved by %ld bytes\n", moved);
     printf("inside: signal %d, far beyond: signal %d\n", touch(old + 100), touch(old + (1 << 20)));
     // --8<-- [end:break]
+    expect(moved == 8192, "two pages");
     expect(touch(old + 100) == 0 && touch(old + (1 << 20)) == SIGSEGV, "edge of the heap");
 }

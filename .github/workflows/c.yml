@@ -16,7 +16,7 @@ jobs:
       - name: Test the models and the calculator
         run: make test
       - name: Run the UNIX labs
-        run: make labs
+        run: make -k labs # -k: one run lists every lab that does not compile
       - name: Check structure
         run: make structure
       - name: Check the outputs shown in the demos
